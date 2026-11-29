@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1795161084,
-    "tree_hash": "sha256:45bfb509b16421462e363a8788490d8b7ba7ea9a40c2c2fa89df6ec41437de8f"
+    "source_date_epoch": 1795905125,
+    "tree_hash": "sha256:35fbf52da2dc8ea3953be6af9f739622d95f1c49b17373952b359f896e3a0ea0"
   },
   "probe": {
     "exec": "curl -fsk https://127.0.0.1:6443/livez",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:0cb5d9fd78bd9a455670e57ecc4755529053401473c863d3c05008b423ddb8ad",
-    "image_manifest_digest": "sha256:8e96c66033909e37d0116d6376e20474391c1251dd244745db7c5bca55b69ab5",
-    "name": "docker.io/readystack/kubernetes:v1.37.2-CE-ubuntu24.04-r4"
+    "config_digest": "sha256:f313afe8cdab4d70a5d47dabacdd42ba0fd2357d0a2fdfafda4170906d607753",
+    "image_manifest_digest": "sha256:80398bde5c8a7d9ee3c6d0deee723ed9f45cc7af032d5d04fbdbc4ae3886f60d",
+    "name": "docker.io/readystack/kubernetes:v1.37.3-CE-ubuntu24.04-r1"
   }
 }

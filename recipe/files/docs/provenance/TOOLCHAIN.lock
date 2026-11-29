@@ -59,7 +59,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1150,
+  "chain_id": 1226,
   "dep_bumps": [
     {
       "module": "golang.org/x/net",
@@ -108,8 +108,38 @@
     },
     {
       "module": "github.com/klauspost/compress",
-      "to": "v1.18.7",
-      "why": "Fleet floor (CVE-2026-63209, GHSA-259r-337f-4rfw); raise-only, applied wherever a tree resolves it lower."
+      "to": "v1.20.2",
+      "why": "GO-2026-6865 / CVE-2026-116591 / GHSA-fpmh-frq8-7rj8 (HIGH, fixed in 1.20.2): the floor every single-module tree of this kit already carries (kit[go-floor:github.com/klauspost/compress]); the Kubernetes tree's list still said v1.18.7. Raised with the otel family on 2026-11-28: in kubernetesnode's v1.36 tree otel 1.47.0 pulled compress v1.18.7 into the module graph, which the second floor pass now raises. (was v1.18.7)"
+    },
+    {
+      "module": "go.opentelemetry.io/otel",
+      "to": "v1.47.0",
+      "why": "GO-2026-6975 (medium, fixed in 1.47.0): ReadyStack's G8 scan of chain 1226 (v1.37.3, 2026-11-28 23:43Z, SBOM built 23:32Z) found it at v1.44.0, v1.45.0 and v1.46.0 across the trees the kit builds (kubernetes, containerd, runc, CNI plugins, cri-tools, etcd, CoreDNS): medium_fixable 34, D (47.0) on the cerodeo-v1 floor. Mirrored in the Kubernetes tree and every single-module tree of product-kits/kubernetes/build/Dockerfile.vendor (a no-op where a tree does not link it)."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/trace",
+      "to": "v1.47.0",
+      "why": "GHSA-q7gw-24fr-5p69 (medium, fixed in 1.47.0): ReadyStack's G8 scan of chain 1226 (v1.37.3, 2026-11-28 23:43Z, SBOM built 23:32Z) found it at v1.44.0, v1.45.0 and v1.46.0 across the trees the kit builds (kubernetes, containerd, runc, CNI plugins, cri-tools, etcd, CoreDNS): medium_fixable 34, D (47.0) on the cerodeo-v1 floor. Mirrored in the Kubernetes tree and every single-module tree of product-kits/kubernetes/build/Dockerfile.vendor (a no-op where a tree does not link it)."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/sdk",
+      "to": "v1.47.0",
+      "why": "GHSA-q7gw-24fr-5p69 (medium, fixed in 1.47.0): ReadyStack's G8 scan of chain 1226 (v1.37.3, 2026-11-28 23:43Z, SBOM built 23:32Z) found it at v1.44.0, v1.45.0 and v1.46.0 across the trees the kit builds (kubernetes, containerd, runc, CNI plugins, cri-tools, etcd, CoreDNS): medium_fixable 34, D (47.0) on the cerodeo-v1 floor (otel/sdk at v1.44.0 and v1.46.0). otel/sdk is a module of its own: a floor on otel or otel/trace does not move it. Mirrored in the Kubernetes tree and every single-module tree of product-kits/kubernetes/build/Dockerfile.vendor (a no-op where a tree does not link it)."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/metric",
+      "to": "v1.47.0",
+      "why": "moves with go.opentelemetry.io/otel v1.47.0 in the Kubernetes tree: OpenTelemetry-Go releases these modules together; the Kubernetes tree raises the family as one version, as kubernetesnode and the control-plane kits do."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "to": "v1.47.0",
+      "why": "moves with go.opentelemetry.io/otel/sdk v1.47.0 in the Kubernetes tree (OpenTelemetry-Go releases these modules together; the Kubernetes tree raises the family as one version, as kubernetesnode and the control-plane kits do)."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "to": "v1.47.0",
+      "why": "moves with go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0 in the Kubernetes tree (OpenTelemetry-Go releases these modules together; the Kubernetes tree raises the family as one version, as kubernetesnode and the control-plane kits do)."
     }
   ],
   "expected_residuals": [],
@@ -146,13 +176,13 @@
   "slug": "kubernetes",
   "source": {
     "builder_image": "golang:1.26.11-bookworm",
-    "commit": "c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32",
-    "commit_epoch": 1793102464,
+    "commit": "f81a9c5f95912fd97b7c8aa4966301aeae84a253",
+    "commit_epoch": 1795603180,
     "components": [
       {
-        "commit": "c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32",
+        "commit": "f81a9c5f95912fd97b7c8aa4966301aeae84a253",
         "license": "Apache-2.0",
-        "ref": "v1.37.2",
+        "ref": "v1.37.3",
         "repo": "https://github.com/kubernetes/kubernetes"
       },
       {
@@ -193,12 +223,12 @@
       }
     ],
     "go_version_required": "1.26.0",
-    "ref": "v1.37.2",
+    "ref": "v1.37.3",
     "repo": "https://github.com/kubernetes/kubernetes",
-    "source_date_epoch": 1795161084,
+    "source_date_epoch": 1795905125,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v1.37.2-CE-ubuntu24.04-r4 was cut (2026-11-20T07:51:24Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit c50e5395f1ae, dated 2026-10-27T12:01:04Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v1.37.3-CE-ubuntu24.04-r1 was cut (2026-11-28T22:32:05Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f81a9c5f9591, dated 2026-11-25T10:39:40Z (source.commit_epoch).",
     "vendor_committed": true
   },
-  "version": "v1.37.2"
+  "version": "v1.37.3"
 }

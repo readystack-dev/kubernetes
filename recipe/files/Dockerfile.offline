@@ -1,5 +1,5 @@
 # =====================================================================
-# Kubernetes v1.37.2 L-009 HERMETIC OFFLINE BUILD — the canonical, attestation-producing build. build_kit runs
+# Kubernetes v1.37.3 L-009 HERMETIC OFFLINE BUILD — the canonical, attestation-producing build. build_kit runs
 #   docker buildx build --builder readystack-builder-max --network=none
 #     --attest type=provenance,mode=max --attest type=sbom --push <git-context>
 # Pinned-public-base + vendored model: golang 1.26.10 + ubuntu 24.04 pinned BY DIGEST (BASE_IMAGE_DIGESTS.lock);
@@ -16,14 +16,14 @@
 
 # --- kubernetes: the seven binaries, plus the pause container image built from upstream's pause.c ---------------------
 FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS kubernetes-build
-ARG SOURCE_DATE_EPOCH=1795161084
+ARG SOURCE_DATE_EPOCH=1795905125
 WORKDIR /k8s
 COPY vendored/kubernetes-src/ .
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS=-buildvcs=false GOPROXY=off
 # upstream hack/lib/golang.sh + version.sh: tags selinux,notest,grpcnotrace; -trimpath -s -w; gitVersion/gitCommit/
 # gitTreeState/gitMajor/gitMinor/buildDate stamped into both version packages; buildDate from SOURCE_DATE_EPOCH (the tag
 # commit's committer date). All seven are static (CGO_ENABLED=0). go.work + the workspace vendor/ (no network).
-RUN V=v1.37.2 C=c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32 D=2026-10-27T12:01:04Z L="-s -w" && \
+RUN V=v1.37.3 C=f81a9c5f95912fd97b7c8aa4966301aeae84a253 D=2026-11-25T10:39:40Z L="-s -w" && \
     for p in k8s.io/client-go/pkg/version k8s.io/component-base/version; do \
       L="$L -X $p.gitVersion=$V -X $p.gitCommit=$C -X $p.gitTreeState=clean -X $p.gitMajor=1 -X $p.gitMinor=37 -X $p.buildDate=$D"; \
     done && mkdir -p /out && \
@@ -31,8 +31,8 @@ RUN V=v1.37.2 C=c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32 D=2026-10-27T12:01:04Z 
       ./cmd/kube-apiserver ./cmd/kube-controller-manager ./cmd/kube-scheduler ./cmd/kubelet ./cmd/kube-proxy \
       ./cmd/kubectl ./cmd/kubeadm && \
     for b in kube-apiserver kube-controller-manager kube-scheduler kubelet kube-proxy; do \
-      /out/$b --version | grep -qx 'Kubernetes v1.37.2' || { echo "$b does not report v1.37.2" >&2; exit 1; }; done && \
-    /out/kubeadm version -o short | grep -qx 'v1.37.2' && /out/kubectl version --client | grep -q 'Client Version: v1.37.2'
+      /out/$b --version | grep -qx 'Kubernetes v1.37.3' || { echo "$b does not report v1.37.3" >&2; exit 1; }; done && \
+    /out/kubeadm version -o short | grep -qx 'v1.37.3' && /out/kubectl version --client | grep -q 'Client Version: v1.37.3'
 # pause: build/pause/linux/pause.c with the CFLAGS of build/pause/Makefile (TAG 3.10.2), packaged as an OCI image the
 # node imports into containerd at start (the sandbox image every Pod needs; never pulled from a registry).
 COPY --chmod=0755 mk-pause-oci.sh /usr/local/bin/mk-pause-oci.sh
@@ -132,7 +132,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
            /var/cache/ldconfig/aux-cache /var/cache/fontconfig
 # Reproducibility: /etc/shadow field 3 is days-since-epoch AT BUILD TIME, so it is frozen to SOURCE_DATE_EPOCH.
 # ARG, never ENV: an ENV would persist into the image config and change the digest.
-ARG SOURCE_DATE_EPOCH=1795161084
+ARG SOURCE_DATE_EPOCH=1795905125
 # kube (uid/gid 999) runs the control plane in both modes and owns its state: /var/lib/kubernetes (PKI, etcd data,
 # kubeconfigs), /run/kubernetes (this start's generated configs) and /etc/cni/net.d (the CNI network kube-init writes).
 RUN groupadd -g 999 kube && useradd -r -u 999 -g kube -d /var/lib/kubernetes -s /usr/sbin/nologin kube && \
@@ -158,7 +158,7 @@ COPY --chmod=0644 crictl.yaml /etc/crictl.yaml
 COPY --chmod=0644 kubelet.yaml kube-proxy.yaml Corefile cluster-rbac.yaml cluster-dns.yaml cni.conflist /etc/kubernetes/
 # A bare `supervisorctl status` reads /etc/supervisord.conf first: point it at the configuration this start generated.
 RUN ln -s /run/kubernetes/supervisord.conf /etc/supervisord.conf && runc --version >/dev/null
-ENV KUBE_VERSION=v1.37.2 KUBECONFIG=/var/lib/kubernetes/admin.conf
+ENV KUBE_VERSION=v1.37.3 KUBECONFIG=/var/lib/kubernetes/admin.conf
 HEALTHCHECK --interval=15s --timeout=10s --start-period=120s --retries=3 \
   CMD curl -fsk -o /dev/null https://127.0.0.1:6443/livez || exit 1
 EXPOSE 6443
@@ -170,8 +170,13 @@ ENTRYPOINT ["/usr/local/bin/kube-entrypoint.sh"]
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.title="Kubernetes"
-LABEL org.opencontainers.image.description="Kubernetes v1.37.2 built from source in one container: a non-root control plane by default, or a single-node cluster that runs Pods when started with --privileged --user 0."
-LABEL org.opencontainers.image.source="https://github.com/kubernetes/kubernetes"
-LABEL org.opencontainers.image.version="v1.37.2-CE-ubuntu24.04-r4"
-LABEL org.opencontainers.image.revision="c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32"
+LABEL org.opencontainers.image.description="Kubernetes v1.37.3 built from source in one container: a non-root control plane by default, or a single-node cluster that runs Pods when started with --privileged --user 0."
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/kubernetes"
+LABEL org.opencontainers.image.version="v1.37.3-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.revision="f81a9c5f95912fd97b7c8aa4966301aeae84a253"
+LABEL readystack.upstream.source="https://github.com/kubernetes/kubernetes"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/kubernetes"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/kubernetes#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
+LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 # <<< readystack OCI labels
