@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:80398bde5c8a7d9ee3c6d0deee723ed9f45cc7af032d5d04fbdbc4ae3886f60d
-config_digest=sha256:f313afe8cdab4d70a5d47dabacdd42ba0fd2357d0a2fdfafda4170906d607753
-tag=readystack/kubernetes:v1.37.3-CE-ubuntu24.04-r1
+image_manifest_digest=sha256:9cd243cce7a3076c552d1078281ebe1ca38ace080b073c7cae0700fc57d929e4
+config_digest=sha256:9abfaba09468118553114ba575b946995b49a42c9a841f3b0510bfa597b29e48
+tag=readystack/kubernetes:v1.37.3-CE-ubuntu24.04-r2
 probe_port=6443
 probe_path=/
 probe_timeout=300
