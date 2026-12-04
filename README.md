@@ -6,13 +6,13 @@
 
 # Kubernetes: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/kubernetes:v1.37.3-CE-ubuntu24.04-r2`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/kubernetes:v1.37.3-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v1.37.3-CE-ubuntu24.04-r2](https://github.com/readystack-dev/kubernetes/releases/tag/v1.37.3-CE-ubuntu24.04-r2)
-- Image: [`docker.io/readystack/kubernetes:v1.37.3-CE-ubuntu24.04-r2`](https://hub.docker.com/r/readystack/kubernetes/tags), manifest digest `sha256:9cd243cce7a3076c552d1078281ebe1ca38ace080b073c7cae0700fc57d929e4`
+- Release: [v1.37.3-CE-ubuntu24.04-r3](https://github.com/readystack-dev/kubernetes/releases/tag/v1.37.3-CE-ubuntu24.04-r3)
+- Image: [`docker.io/readystack/kubernetes:v1.37.3-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/kubernetes/tags), manifest digest `sha256:48cd89ecbe5dc75edfc56702caf5e9840dfc019faa4151ec250f39ebe6f7457a`
 - Product page: https://readystack.dev/products/kubernetes
 - Source and build recipe: https://readystack.dev/products/kubernetes/recipe
-- Build trail: https://readystack.dev/products/kubernetes/trail/v1.37.3-CE-ubuntu24.04-r2
+- Build trail: https://readystack.dev/products/kubernetes/trail/v1.37.3-CE-ubuntu24.04-r3
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=kubernetes
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/kubernetes/kuber
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-03 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-04 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 118 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`999`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-03; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-04; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/kubernetes.
@@ -45,7 +45,7 @@ Kubernetes is distributed under its upstream licence (Apache-2.0); the kit conta
 
 ## Download
 
-From the [v1.37.3-CE-ubuntu24.04-r2 release](https://github.com/readystack-dev/kubernetes/releases/tag/v1.37.3-CE-ubuntu24.04-r2): `ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r2.tar.gz` (582.0 MB), SHA-256 `8a456bbbdf1b3d6d7885621ef6f462877fb5bb0da2a663793d9762b1df58e176`.
+From the [v1.37.3-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/kubernetes/releases/tag/v1.37.3-CE-ubuntu24.04-r3): `ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r3.tar.gz` (582.0 MB), SHA-256 `74fb3b013d894194934501c74d21e6d5b99e30a07252b8f28574066e487db3ee`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r2.rebuild.json.sigstore ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r2.rebuild.json
+  --bundle ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r3.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r2.tar.gz
-cd v1.37.3-CE-ubuntu24.04-r2
+tar -xpzf ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r3.tar.gz
+cd v1.37.3-CE-ubuntu24.04-r3
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r2.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

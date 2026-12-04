@@ -59,7 +59,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1387,
+  "chain_id": 1461,
   "dep_bumps": [
     {
       "module": "golang.org/x/net",
@@ -225,9 +225,9 @@
     "go_version_required": "1.26.0",
     "ref": "v1.37.3",
     "repo": "https://github.com/kubernetes/kubernetes",
-    "source_date_epoch": 1796190750,
+    "source_date_epoch": 1796335244,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v1.37.3-CE-ubuntu24.04-r2 was cut (2026-12-02T05:52:30Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f81a9c5f9591, dated 2026-11-25T10:39:40Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v1.37.3-CE-ubuntu24.04-r3 was cut (2026-12-03T22:00:44Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f81a9c5f9591, dated 2026-11-25T10:39:40Z (source.commit_epoch).",
     "vendor_committed": true
   },
   "version": "v1.37.3"

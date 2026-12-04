@@ -1,4 +1,4 @@
-# Provenance — Kubernetes (`v1.37.3-CE-ubuntu24.04-r2`)
+# Provenance — Kubernetes (`v1.37.3-CE-ubuntu24.04-r3`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-go`; base image `ubuntu:24.04`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1796190750` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796335244` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/kubernetes:v1.37.3-CE-ubuntu24.04-r2` — index digest `sha256:d67ff3611688323698cfa7cd2a32734d392ed4afa6f79dc79eb58a8fb6220c8a` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:9cd243cce7a3076c552d1078281ebe1ca38ace080b073c7cae0700fc57d929e4` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/kubernetes:v1.37.3-CE-ubuntu24.04-r3` — index digest `sha256:8b8db8726e7470948d7c854ff3c08a4bd28f9f457db522f693d02487da1b4598` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:48cd89ecbe5dc75edfc56702caf5e9840dfc019faa4151ec250f39ebe6f7457a` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/kubernetes:v1.37.3-CE-ubuntu24.04-r2`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/kubernetes:v1.37.3-CE-ubuntu24.04-r3`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r2.trail.json`, published beside this archive and signed with the release key (`ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r2.trail.json.sigstore`), and readable at https://readystack.dev/products/kubernetes/trail/v1.37.3-CE-ubuntu24.04-r2.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r3.trail.json`, published beside this archive and signed with the release key (`ReadyStack-kubernetes-v1.37.3-CE-ubuntu24.04-r3.trail.json.sigstore`), and readable at https://readystack.dev/products/kubernetes/trail/v1.37.3-CE-ubuntu24.04-r3.
 

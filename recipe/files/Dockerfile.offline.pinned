@@ -16,7 +16,7 @@
 
 # --- kubernetes: the seven binaries, plus the pause container image built from upstream's pause.c ---------------------
 FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS kubernetes-build
-ARG SOURCE_DATE_EPOCH=1796190750
+ARG SOURCE_DATE_EPOCH=1796335244
 WORKDIR /k8s
 COPY vendored/kubernetes-src/ .
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS=-buildvcs=false GOPROXY=off
@@ -132,7 +132,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
            /var/cache/ldconfig/aux-cache /var/cache/fontconfig
 # Reproducibility: /etc/shadow field 3 is days-since-epoch AT BUILD TIME, so it is frozen to SOURCE_DATE_EPOCH.
 # ARG, never ENV: an ENV would persist into the image config and change the digest.
-ARG SOURCE_DATE_EPOCH=1796190750
+ARG SOURCE_DATE_EPOCH=1796335244
 # kube (uid/gid 999) runs the control plane in both modes and owns its state: /var/lib/kubernetes (PKI, etcd data,
 # kubeconfigs), /run/kubernetes (this start's generated configs) and /etc/cni/net.d (the CNI network kube-init writes).
 RUN groupadd -g 999 kube && useradd -r -u 999 -g kube -d /var/lib/kubernetes -s /usr/sbin/nologin kube && \
@@ -172,7 +172,7 @@ LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.title="Kubernetes"
 LABEL org.opencontainers.image.description="Kubernetes v1.37.3 built from source in one container: a non-root control plane by default, or a single-node cluster that runs Pods when started with --privileged --user 0."
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/kubernetes"
-LABEL org.opencontainers.image.version="v1.37.3-CE-ubuntu24.04-r2"
+LABEL org.opencontainers.image.version="v1.37.3-CE-ubuntu24.04-r3"
 LABEL org.opencontainers.image.revision="f81a9c5f95912fd97b7c8aa4966301aeae84a253"
 LABEL readystack.upstream.source="https://github.com/kubernetes/kubernetes"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/kubernetes"
